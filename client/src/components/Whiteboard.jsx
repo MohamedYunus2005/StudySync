@@ -4,7 +4,7 @@ const Whiteboard = ({ socket, roomId }) => {
     const canvasRef = useRef(null);
     const [isDrawing, setIsDrawing] = useState(false);
     const ctxRef = useRef(null);
-    const [color, setColor] = useState('#ffffff'); // Default white for dark board
+    const [color, setColor] = useState('#F1E194'); // Default Gold for dark board
     const [lineWidth, setLineWidth] = useState(2);
 
     useEffect(() => {
@@ -112,10 +112,10 @@ const Whiteboard = ({ socket, roomId }) => {
     }
 
     return (
-        <div className="bg-slate-900 rounded-lg shadow-inner h-full flex flex-col">
+        <div className="bg-[var(--color-bg-secondary)] rounded-lg shadow-inner h-full flex flex-col border border-[var(--color-glass-border)]">
             {/* Controls Bar */}
-            <div className="flex justify-between items-center p-3 bg-slate-800/50 border-b border-white/5">
-                <h3 className="text-sm font-semibold text-slate-300">Whiteboard</h3>
+            <div className="flex justify-between items-center p-3 bg-[var(--color-bg-primary)]/50 border-b border-[var(--color-glass-border)]">
+                <h3 className="text-sm font-semibold text-[var(--color-text-primary)]">Whiteboard</h3>
                 <div className="flex space-x-3 items-center">
                     <input
                         type="color"
@@ -126,7 +126,7 @@ const Whiteboard = ({ socket, roomId }) => {
                     <select
                         value={lineWidth}
                         onChange={(e) => setLineWidth(e.target.value)}
-                        className="bg-slate-800 text-slate-300 border border-slate-700 rounded text-sm p-1 focus:ring-1 focus:ring-sky-500 outline-none"
+                        className="bg-[var(--color-bg-primary)] text-[var(--color-text-secondary)] border border-[var(--color-glass-border)] rounded text-sm p-1 focus:ring-1 focus:ring-[var(--color-accent-secondary)] outline-none"
                     >
                         <option value="2">Thin</option>
                         <option value="5">Medium</option>
@@ -134,14 +134,14 @@ const Whiteboard = ({ socket, roomId }) => {
                     </select>
                     <button
                         onClick={clearBoard}
-                        className="px-3 py-1 bg-red-500/20 text-red-400 border border-red-500/30 rounded hover:bg-red-500/30 text-sm transition"
+                        className="px-3 py-1 bg-red-900/20 text-red-400 border border-red-500/30 rounded hover:bg-red-900/40 text-sm transition"
                     >
                         Clear
                     </button>
                 </div>
             </div>
             {/* Canvas Area */}
-            <div className="flex-1 overflow-auto relative" style={{ cursor: 'crosshair', backgroundImage: 'radial-gradient(#334155 1px, transparent 1px)', backgroundSize: '20px 20px' }}>
+            <div className="flex-1 overflow-auto relative" style={{ cursor: 'crosshair', backgroundImage: 'radial-gradient(rgba(241, 225, 148, 0.2) 1px, transparent 1px)', backgroundSize: '20px 20px' }}>
                 <canvas
                     ref={canvasRef}
                     onMouseDown={startDrawing2}

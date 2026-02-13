@@ -43,7 +43,7 @@ const GroupRoom = () => {
         setTimeout(() => setCopied(false), 2000);
     };
 
-    if (!group) return <div className="min-h-screen flex items-center justify-center text-slate-400">Loading Group...</div>;
+    if (!group) return <div className="min-h-screen flex items-center justify-center text-[var(--color-text-secondary)]">Loading Group...</div>;
 
     const tabs = [
         { id: 'study', label: 'Study Board', icon: PenTool },
@@ -56,9 +56,9 @@ const GroupRoom = () => {
             {/* Room Header */}
             <header className="glass-header px-6 py-3 flex justify-between items-center z-10 shrink-0">
                 <div>
-                    <h1 className="text-xl font-bold flex items-center text-slate-100">
+                    <h1 className="text-xl font-bold flex items-center text-[var(--color-text-primary)]">
                         {group.name}
-                        <span className="ml-3 text-xs font-medium px-2 py-0.5 bg-white/10 text-slate-300 rounded-full border border-white/5">
+                        <span className="ml-3 text-xs font-medium px-2 py-0.5 bg-[var(--color-bg-secondary)] text-[var(--color-text-secondary)] rounded-full border border-[var(--color-glass-border)]">
                             {group.members.length} Members
                         </span>
                     </h1>
@@ -66,19 +66,19 @@ const GroupRoom = () => {
                 <div className="flex items-center space-x-4">
                     <button
                         onClick={copyCode}
-                        className="flex items-center space-x-2 px-3 py-1.5 bg-white/5 hover:bg-white/10 text-slate-300 rounded-lg text-sm border border-white/10 transition"
+                        className="flex items-center space-x-2 px-3 py-1.5 bg-[var(--color-bg-secondary)] hover:bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] rounded-lg text-sm border border-[var(--color-glass-border)] transition"
                         title="Copy Invite Code"
                     >
-                        <Hash className="w-4 h-4 text-slate-400" />
+                        <Hash className="w-4 h-4 text-[var(--color-text-secondary)]" />
                         <span className="font-mono font-medium tracking-wide">{group.inviteCode}</span>
-                        {copied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                        {copied ? <Check className="w-3 h-3 text-[var(--color-accent-primary)]" /> : <Copy className="w-3 h-3" />}
                     </button>
                 </div>
             </header>
 
             <div className="flex flex-1 overflow-hidden">
                 {/* Main Content Area */}
-                <div className="flex-1 flex flex-col min-w-0 bg-slate-950/30">
+                <div className="flex-1 flex flex-col min-w-0 bg-[var(--color-bg-primary)]/30">
                     {/* Tabs */}
                     <div className="px-6 pt-6 flex space-x-2">
                         {tabs.map((tab) => {
@@ -91,22 +91,22 @@ const GroupRoom = () => {
                                     className={`
                                         flex items-center space-x-2 px-5 py-2.5 rounded-t-lg font-medium text-sm transition-all
                                         ${isActive
-                                            ? 'bg-slate-900/40 text-sky-400 border-t border-x border-white/10 relative top-[1px] z-10'
-                                            : 'bg-transparent text-slate-500 hover:text-slate-300 hover:bg-white/5 border-t border-x border-transparent'
+                                            ? 'bg-[var(--color-bg-secondary)] text-[var(--color-accent-primary)] border-t border-x border-[var(--color-glass-border)] relative top-[1px] z-10'
+                                            : 'bg-transparent text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)]/50 border-t border-x border-transparent'
                                         }
                                     `}
                                 >
-                                    <Icon className={`w-4 h-4 ${isActive ? 'text-sky-400' : 'opacity-70'}`} />
+                                    <Icon className={`w-4 h-4 ${isActive ? 'text-[var(--color-accent-primary)]' : 'opacity-70'}`} />
                                     <span>{tab.label}</span>
                                 </button>
                             );
                         })}
                     </div>
 
-                    <div className="flex-1 p-6 border-t border-white/10 overflow-auto bg-slate-900/40 relative z-0">
+                    <div className="flex-1 p-6 border-t border-[var(--color-glass-border)] overflow-auto bg-[var(--color-bg-secondary)]/40 relative z-0">
                         <div className="h-full w-full max-w-7xl mx-auto">
                             {activeTab === 'study' && (
-                                <div className="h-full rounded-2xl overflow-hidden shadow-2xl shadow-black/20 border border-white/10">
+                                <div className="h-full rounded-2xl overflow-hidden shadow-2xl shadow-black/20 border border-[var(--color-glass-border)]">
                                     <Whiteboard socket={socket} roomId={groupId} />
                                 </div>
                             )}
@@ -117,7 +117,7 @@ const GroupRoom = () => {
                 </div>
 
                 {/* Sidebar Chat */}
-                <div className="w-80 glass-panel border-l border-white/10 z-20 flex flex-col">
+                <div className="w-80 glass-panel border-l border-[var(--color-glass-border)] z-20 flex flex-col">
                     <Chat socket={socket} roomId={groupId} username={user ? user.username : 'Anonymous'} />
                 </div>
             </div>
